@@ -81,6 +81,8 @@ namespace CamOnKeyLight.UiTests
 
                 Assert.True(menu.IsOpen);
                 Assert.Equal(6, menu.Items.OfType<MenuItem>().Count());
+                Separator separator = Assert.Single(menu.Items.OfType<Separator>());
+                Assert.True(separator.Style == null || separator.Style.TargetType == typeof(Separator));
                 foreach (MenuItem item in menu.Items.OfType<MenuItem>())
                 {
                     Assert.False(item.Template.FindName("PART_Popup", item) is System.Windows.Controls.Primitives.Popup, item.Header?.ToString());

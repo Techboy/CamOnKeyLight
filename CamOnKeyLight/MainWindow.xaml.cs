@@ -274,7 +274,6 @@ namespace CamOnKeyLight
             menu.Items.Add(edit);
             menu.Items.Add(remove);
             button.ContextMenu = menu;
-            menu.PlacementTarget = button;
             menu.Placement = PlacementMode.Bottom;
             Dispatcher.BeginInvoke(new Action(() => menu.IsOpen = true));
             e.Handled = true;
@@ -402,7 +401,6 @@ namespace CamOnKeyLight
             if (HelpButton.ContextMenu == null)
                 return;
 
-            HelpButton.ContextMenu.PlacementTarget = HelpButton;
             HelpButton.ContextMenu.Placement = PlacementMode.Bottom;
             HelpButton.ContextMenu.IsOpen = true;
             Dispatcher.Invoke(() => { }, DispatcherPriority.Render);

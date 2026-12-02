@@ -356,8 +356,14 @@
   <!--
     Leaf items must not contain a Popup. Help and the light-card menu are leaves
     (Role=SubmenuItem). A Popup in that template is created while the context
-    menu popup is opening and WPF then throws, which closed the app on Help.
-    Submenu headers get a separate template, and the framework opens PART_Popup.
+    menu popup is opening and WPF then throws. Submenu headers get a separate
+    template, and the framework opens PART_Popup.
+
+    Do not set ContextMenu.ItemContainerStyle. Help contains a Separator, and
+    ItemContainerStyle is applied to every generated container. A MenuItem style
+    on that Separator throws "A style intended for type 'MenuItem' cannot be
+    applied to type 'Separator'" and closes the app. Menu items pick up the
+    implicit MenuItem style; separators use MenuItem.SeparatorStyleKey.
   -->
   <ControlTemplate x:Key="MenuLeafTemplate" TargetType="MenuItem">
     <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1"
@@ -476,7 +482,6 @@
     <Setter Property="Padding" Value="4"/>
     <Setter Property="SnapsToDevicePixels" Value="True"/>
     <Setter Property="HasDropShadow" Value="True"/>
-    <Setter Property="ItemContainerStyle" Value="{StaticResource ThemedMenuItem}"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ContextMenu">
