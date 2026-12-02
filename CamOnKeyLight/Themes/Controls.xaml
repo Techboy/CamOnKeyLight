@@ -353,13 +353,101 @@
     </Style.Triggers>
   </Style>
 
+  <!--
+    Leaf items must not contain a Popup. Help and the light-card menu are leaves
+    (Role=SubmenuItem). A Popup in that template is created while the context
+    menu popup is opening and WPF then throws, which closed the app on Help.
+    Submenu headers get a separate template, and the framework opens PART_Popup.
+  -->
+  <ControlTemplate x:Key="MenuLeafTemplate" TargetType="MenuItem">
+    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1"
+            CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="2,1" SnapsToDevicePixels="True">
+      <DockPanel LastChildFill="True">
+        <TextBlock x:Name="check" DockPanel.Dock="Left" Text="&#x2713;" Width="16" Margin="0,0,8,0"
+                   VerticalAlignment="Center" Visibility="Collapsed" TextWrapping="NoWrap"
+                   Foreground="{TemplateBinding Foreground}"/>
+        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
+                          VerticalAlignment="Center" HorizontalAlignment="Left"/>
+      </DockPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+      </Trigger>
+      <Trigger Property="IsHighlighted" Value="True">
+        <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+      </Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.45"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <ControlTemplate x:Key="MenuHeaderTemplate" TargetType="MenuItem">
+    <Grid SnapsToDevicePixels="True">
+      <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1"
+              CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="2,1">
+        <DockPanel LastChildFill="True">
+          <TextBlock x:Name="check" DockPanel.Dock="Left" Text="&#x2713;" Width="16" Margin="0,0,8,0"
+                     VerticalAlignment="Center" Visibility="Collapsed" TextWrapping="NoWrap"
+                     Foreground="{TemplateBinding Foreground}"/>
+          <Path DockPanel.Dock="Right" Width="8" Height="8" Margin="12,0,0,0" VerticalAlignment="Center"
+                Stretch="Uniform" Fill="{TemplateBinding Foreground}" Data="M2,0 L8,4 L2,8 Z"/>
+          <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
+                            VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        </DockPanel>
+      </Border>
+      <Popup x:Name="PART_Popup" Placement="Right" Focusable="False" PopupAnimation="None" AllowsTransparency="True">
+        <Border Background="{DynamicResource MenuBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1" Padding="4" CornerRadius="8" MinWidth="160">
+          <ScrollViewer CanContentScroll="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                        Background="Transparent" Focusable="False">
+            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+          </ScrollViewer>
+        </Border>
+      </Popup>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+      </Trigger>
+      <Trigger Property="IsHighlighted" Value="True">
+        <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+      </Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+      </Trigger>
+      <Trigger Property="IsSubmenuOpen" Value="True">
+        <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.45"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
   <Style x:Key="ThemedMenuItem" TargetType="MenuItem">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
     <Setter Property="Padding" Value="12,8"/>
     <Setter Property="HorizontalContentAlignment" Value="Left"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="ItemsPanel">
       <Setter.Value>
         <ItemsPanelTemplate>
@@ -367,65 +455,15 @@
         </ItemsPanelTemplate>
       </Setter.Value>
     </Setter>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="MenuItem">
-          <Grid SnapsToDevicePixels="True">
-            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1"
-                    CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="2,1">
-              <DockPanel LastChildFill="True">
-                <TextBlock x:Name="check" DockPanel.Dock="Left" Text="&#x2713;" Width="16" Margin="0,0,8,0"
-                           VerticalAlignment="Center" Visibility="Collapsed" TextWrapping="NoWrap"
-                           Foreground="{TemplateBinding Foreground}"/>
-                <Path x:Name="arrow" DockPanel.Dock="Right" Width="8" Height="8" Margin="12,0,0,0"
-                      VerticalAlignment="Center" Visibility="Collapsed" Stretch="Uniform" Fill="{TemplateBinding Foreground}"
-                      Data="M2,0 L8,4 L2,8 Z"/>
-                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
-                                  VerticalAlignment="Center" HorizontalAlignment="Left"/>
-              </DockPanel>
-            </Border>
-            <Popup x:Name="submenu" Placement="Right" AllowsTransparency="True"
-                   IsOpen="{TemplateBinding IsSubmenuOpen}" Focusable="False" PopupAnimation="None">
-              <Border Background="{DynamicResource MenuBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                      BorderThickness="1" Padding="4" CornerRadius="8" MinWidth="160">
-                <ScrollViewer CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                  <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
-                </ScrollViewer>
-              </Border>
-            </Popup>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="check" Property="Visibility" Value="Visible"/>
-            </Trigger>
-            <Trigger Property="Role" Value="SubmenuHeader">
-              <Setter TargetName="arrow" Property="Visibility" Value="Visible"/>
-            </Trigger>
-            <Trigger Property="Role" Value="TopLevelHeader">
-              <Setter TargetName="arrow" Property="Visibility" Value="Visible"/>
-            </Trigger>
-            <Trigger Property="IsHighlighted" Value="True">
-              <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
-            </Trigger>
-            <Trigger Property="IsPressed" Value="True">
-              <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Opacity" Value="0.45"/>
-            </Trigger>
-            <Trigger Property="IsSubmenuOpen" Value="True">
-              <Setter TargetName="bd" Property="Background" Value="{DynamicResource HighlightBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
+    <Setter Property="Template" Value="{StaticResource MenuLeafTemplate}"/>
+    <Style.Triggers>
+      <Trigger Property="Role" Value="SubmenuHeader">
+        <Setter Property="Template" Value="{StaticResource MenuHeaderTemplate}"/>
+      </Trigger>
+      <Trigger Property="Role" Value="TopLevelHeader">
+        <Setter Property="Template" Value="{StaticResource MenuHeaderTemplate}"/>
+      </Trigger>
+    </Style.Triggers>
   </Style>
 
   <Style TargetType="MenuItem" BasedOn="{StaticResource ThemedMenuItem}"/>
@@ -445,7 +483,7 @@
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                   BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"
                   CornerRadius="8" SnapsToDevicePixels="True">
-            <ScrollViewer CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+            <ScrollViewer CanContentScroll="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                           Background="Transparent" Focusable="False">
               <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
             </ScrollViewer>
@@ -468,4 +506,6 @@
       </Setter.Value>
     </Setter>
   </Style>
+
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource {x:Type Separator}}"/>
 </ResourceDictionary>

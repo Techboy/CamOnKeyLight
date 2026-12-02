@@ -48,6 +48,7 @@ namespace CamOnKeyLight
 
             App app = new App();
             app.InitializeComponent();
+            CrashLog.Register();
             BrandTheme.Apply(EffectiveTheme.Dark);
             MainWindow window = new MainWindow(args);
             app.MainWindow = window;

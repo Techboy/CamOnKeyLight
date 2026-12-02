@@ -233,12 +233,19 @@ namespace CamOnKeyLight
 
         private void Help_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button button && button.ContextMenu != null)
+            if (sender is not Button button || button.ContextMenu == null)
+                return;
+
+            e.Handled = true;
+            ContextMenu menu = button.ContextMenu;
+            menu.Placement = PlacementMode.Bottom;
+            // The button already owns this menu, so it is the placement target.
+            // Assigning PlacementTarget on an owned menu throws and closes the app.
+            Dispatcher.BeginInvoke(new Action(() =>
             {
-                button.ContextMenu.PlacementTarget = button;
-                button.ContextMenu.Placement = PlacementMode.Bottom;
-                Dispatcher.BeginInvoke(new Action(() => button.ContextMenu.IsOpen = true));
-            }
+                if (!menu.IsOpen)
+                    menu.IsOpen = true;
+            }));
         }
 
         private void Documentation_Click(object sender, RoutedEventArgs e) => ProjectLinks.Open(ProjectLinks.Documentation);
