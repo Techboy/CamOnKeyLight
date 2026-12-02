@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using CamOnKeyLight.Core;
 
@@ -30,7 +31,7 @@ namespace CamOnKeyLight
             this.cameraIsOn = cameraIsOn;
             this.onUi = onUi;
             updatesRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CamOnKeyLight", "updates");
-            Publish("Version " + ReleaseVersion.Format(current), true, false, false);
+            Publish("Version " + AppVersion.Display(), true, false, false);
         }
 
         public event Action? InstallLaunched;

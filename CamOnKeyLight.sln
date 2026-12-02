@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CamOnKeyLight.Relay", "rela
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CamOnKeyLight.Relay.Tests", "relay\CamOnKeyLight.Relay.Tests\CamOnKeyLight.Relay.Tests.csproj", "{2A7E9C11-4B58-4F6D-9E33-7D1C0A5B8E42}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CamOnKeyLight.UiTests", "CamOnKeyLight.UiTests\CamOnKeyLight.UiTests.csproj", "{B4E8C1A2-7D55-4E91-9C10-6A2F8D3E5B71}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{2A7E9C11-4B58-4F6D-9E33-7D1C0A5B8E42}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A7E9C11-4B58-4F6D-9E33-7D1C0A5B8E42}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2A7E9C11-4B58-4F6D-9E33-7D1C0A5B8E42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4E8C1A2-7D55-4E91-9C10-6A2F8D3E5B71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4E8C1A2-7D55-4E91-9C10-6A2F8D3E5B71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4E8C1A2-7D55-4E91-9C10-6A2F8D3E5B71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4E8C1A2-7D55-4E91-9C10-6A2F8D3E5B71}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
