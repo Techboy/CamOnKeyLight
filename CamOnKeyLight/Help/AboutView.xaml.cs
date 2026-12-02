@@ -8,7 +8,7 @@ namespace CamOnKeyLight
         public AboutView()
         {
             InitializeComponent();
-            VersionText.Text = "Version " + AppSession.CurrentVersion().ToString(3);
+            VersionText.Text = "Version " + AppVersion.Display();
         }
 
         private void Documentation_Click(object sender, RoutedEventArgs e) => ProjectLinks.Open(ProjectLinks.Documentation);

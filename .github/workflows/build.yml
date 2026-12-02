@@ -37,7 +37,7 @@ jobs:
         run: dotnet test --solution CamOnKeyLight.sln -c Release
       - name: Package
         shell: pwsh
-        run: pwsh -NoProfile -File build/package.ps1 -Version 0.7.1 -InformationalVersion "0.7.1-ci.${{ github.run_number }}+${{ github.sha }}"
+        run: pwsh -NoProfile -File build/package.ps1 -Version 0.10.0 -InformationalVersion "0.10.0-pr.${{ github.run_number }}"
       - name: Capture the new windows
         continue-on-error: true
         shell: pwsh

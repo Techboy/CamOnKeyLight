@@ -90,7 +90,7 @@ namespace CamOnKeyLight
 
         public static Version CurrentVersion()
         {
-            return System.Reflection.Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0);
+            return AppVersion.Number();
         }
 
         public void Start(IntPtr hwnd)
@@ -232,7 +232,7 @@ namespace CamOnKeyLight
             else
             {
                 updateTimer.Stop();
-                ShowUpdate(new UpdateUi(UpdateMessages.AutomaticOff + " Version " + ReleaseVersion.Format(CurrentVersion()) + ".", true, InstallEnabled, false));
+                ShowUpdate(new UpdateUi(UpdateMessages.AutomaticOff + " Version " + AppVersion.Display() + ".", true, InstallEnabled, false));
             }
         }
 

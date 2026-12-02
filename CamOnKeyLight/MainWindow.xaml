@@ -40,7 +40,7 @@
       <DockPanel Height="44">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button Content="Settings" Click="Settings_Click" Margin="0,0,4,0" AutomationProperties.Name="Settings"/>
-          <Button Content="Help" Click="Help_Click" AutomationProperties.Name="Help">
+          <Button x:Name="HelpButton" Content="Help" Click="Help_Click" AutomationProperties.Name="Help">
             <Button.ContextMenu>
               <ContextMenu>
                 <MenuItem Header="_Documentation" Click="Documentation_Click"/>

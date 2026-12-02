@@ -390,6 +390,20 @@ namespace CamOnKeyLight
             dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         }
 
+        private void CaptureHelpMenu(string directory)
+        {
+            if (HelpButton.ContextMenu == null)
+                return;
+
+            HelpButton.ContextMenu.PlacementTarget = HelpButton;
+            HelpButton.ContextMenu.Placement = PlacementMode.Bottom;
+            HelpButton.ContextMenu.IsOpen = true;
+            Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+            HelpButton.ContextMenu.UpdateLayout();
+            WindowCapture.SaveVisual(HelpButton.ContextMenu, System.IO.Path.Combine(directory, "camonkeylight-help-menu.png"));
+            HelpButton.ContextMenu.IsOpen = false;
+        }
+
         private void CaptureScreenshots()
         {
             string directory = session.ScreenshotDirectory ?? "";
@@ -398,6 +412,21 @@ namespace CamOnKeyLight
                 Show();
                 UpdateLayout();
                 WindowCapture.Save(this, System.IO.Path.Combine(directory, "camonkeylight-main-window.png"));
+                try
+                {
+                    CaptureHelpMenu(directory);
+                }
+                catch (Exception ex)
+                {
+                    AppLog.Write("screenshot", "help", ex.GetType().Name);
+                    try
+                    {
+                        System.IO.File.WriteAllText(System.IO.Path.Combine(directory, "screenshot-help-error.txt"), ex.ToString());
+                    }
+                    catch (IOException)
+                    {
+                    }
+                }
                 (AppUserSettings settings, IReadOnlyList<string> groups, IReadOnlyList<string> observed, RelayCredentials credentials) = session.OptionsDraft();
                 SettingsWindow settingsWindow = new SettingsWindow(settings, groups, observed, credentials)
                 {

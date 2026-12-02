@@ -55,6 +55,7 @@ namespace CamOnKeyLight
                 autoItem, onItem, offItem, quietItem, new Forms.ToolStripSeparator(),
                 groupsItem, find, settings, shortcuts, open, exit
             });
+            HideIconGutter(menu);
             menu.Opening += (_, _) => RebuildGroups();
             menu.ItemClicked += MenuClicked;
             icon = new Forms.NotifyIcon
@@ -134,7 +135,18 @@ namespace CamOnKeyLight
                     menuItem.DropDownItems.Add(item);
                 }
 
+                HideIconGutter(menuItem.DropDown);
+                menuItem.DropDown.Renderer = menu.Renderer;
                 groupsItem.DropDownItems.Add(menuItem);
+            }
+        }
+
+        private static void HideIconGutter(Forms.ToolStripDropDown drop)
+        {
+            if (drop is Forms.ToolStripDropDownMenu menu)
+            {
+                menu.ShowImageMargin = false;
+                menu.ShowCheckMargin = true;
             }
         }
 
@@ -230,6 +242,19 @@ namespace CamOnKeyLight
             {
                 this.palette = palette;
                 RoundedEdges = false;
+            }
+
+            protected override void OnRenderImageMargin(Forms.ToolStripRenderEventArgs e)
+            {
+                using Drawing.SolidBrush brush = new Drawing.SolidBrush(Drawing.Color.FromArgb(palette.MenuBackground.R, palette.MenuBackground.G, palette.MenuBackground.B));
+                e.Graphics.FillRectangle(brush, e.AffectedBounds);
+            }
+
+            protected override void OnRenderSeparator(Forms.ToolStripSeparatorRenderEventArgs e)
+            {
+                int y = Math.Max(0, e.Item.Height / 2);
+                using Drawing.Pen pen = new Drawing.Pen(Drawing.Color.FromArgb(palette.Border.R, palette.Border.G, palette.Border.B));
+                e.Graphics.DrawLine(pen, 8, y, Math.Max(8, e.Item.Width - 8), y);
             }
 
             protected override void OnRenderToolStripBackground(Forms.ToolStripRenderEventArgs e)
