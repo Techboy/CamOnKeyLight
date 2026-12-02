@@ -20,9 +20,23 @@ Buying an Elgato light? Sign up through my [TopCashback referral link](https://w
 
 ## How it looks
 
-The main window is a dark status dashboard. A hero line says whether the lights are on or off and why, for example **Lights are off** / **because your camera is off**, with a pill such as **Auto: lights follow the camera**. Each light is a card with its name, address, group and an on/off pill. **Add light**, **Find lights** and **Retry** sit under the cards. **Auto / On / Off** is a segmented control, and the delays are in seconds. **Settings** and **Help** are in the header. The footer links to documentation, issues, releases and About.
+The main window is a status dashboard. A hero line says whether the lights are on or off and why, for example **Lights are off** / **because your camera is off**, with a pill such as **Auto: lights follow the camera**.
+
+**Your lights** is a set of cards. Each card shows the name, address, group and an on/off pill. **Add light**, **Find lights** and **Retry** sit under the cards.
+
+**Light control** is a segmented **Auto / On / Off** control. **Turn on after** and **Turn off after** are shown in seconds, in steps of 0.1. Those delays apply only in Auto.
+
+**This PC** holds **Start when I sign in** and **Appearance**. Appearance is **Dark**, **Light** or **System**. A new install uses Dark. A choice you already saved is kept.
+
+**Updates** holds **Install updates automatically**, the version line, **Check for updates**, **Install update** and **Shortcuts**.
+
+**Settings** and **Help** are in the header. The footer links to documentation, reporting an issue, what's new, and About.
+
+A new install opens on the dark dashboard. **Light** is the same layout on a warm paper background. **System** follows the Windows app theme. While Windows high contrast is on, the app keeps the Windows system colours.
 
 ![Main window in dark mode: lights are off because the camera is off, with Auto selected and delays in seconds](docs/camonkeylight-main-window.png)
+
+![Main window in light mode: the same dashboard on a warm paper background](docs/camonkeylight-main-window-light.png)
 
 ## Features
 
@@ -82,7 +96,9 @@ Closing the window hides it and leaves the app running. Double-click the icon to
 
 **Auto**, **On** and **Off** are in the window and on the tray menu. The choice is saved for this Windows user. The window title, the pill under the hero line, and the tick on the tray menu show which one is selected. The tray icon shows the camera, not the mode.
 
-**Help** contains **Documentation**, **Report an issue**, **Release notes** and **GitHub project**, which open this project's pages in the browser, and a link to the Elgato website. **About Cam On Key Light** is last, after a separator. The same documentation, issue and release links, plus About, are along the bottom of the main window. **About** also links to the GitHub project and to the Elgato website. **Settings** in the header, and **Settings…** on the tray, opens the extra settings.
+**Help** opens under the Help button. It contains **Documentation**, **Report an issue**, **Release notes**, **GitHub project** and **Elgato website**, which open in the browser, then a separator and **About Cam On Key Light**. Documentation opens this page. Report an issue opens the project's issue form. Release notes opens the releases list. GitHub project opens the repository. The footer repeats Documentation, Report an issue, What's new and About. **About** also links to the GitHub project and to the Elgato website. **Settings** in the header, and **Settings…** on the tray, opens the extra settings.
+
+![Help menu open under the Help button, listing Documentation, Report an issue, Release notes, GitHub project, Elgato website and About](docs/camonkeylight-help-menu.png)
 
 ![About, with documentation, issue, release and GitHub links](docs/camonkeylight-about.png)
 
@@ -160,7 +176,7 @@ While quiet hours are active, automatic mode does not turn lights on. On and Off
 
 ## Appearance
 
-Choose **Dark**, **Light** or **System**. A new install uses Dark. A choice you already saved is kept, including Follow Windows, which is what **System** stores. System matches the Windows app theme. The light theme uses the same warm gold on a paper background. While Windows high contrast is on, the app keeps the Windows system colours.
+**Appearance** is on the main window, under **This PC**. Choose **Dark**, **Light** or **System**. A new install uses Dark. A choice you already saved is kept, including Follow Windows, which is what **System** stores. System matches the Windows app theme. Menus, including Help and the tray menu, use the same theme. The light theme uses the same warm gold on a paper background. While Windows high contrast is on, the app keeps the Windows system colours.
 
 ## Settings
 
@@ -168,7 +184,11 @@ Light addresses, descriptions, groups, delays, theme, light mode, shortcuts, qui
 
 The first time this version starts, if that file is missing and `%LOCALAPPDATA%\AutoKeyLight\user-settings.json` exists, the app copies the old file and leaves the original in place. It also picks up an existing `user.config` from the older per-folder settings when that file still has your lights. A saved off delay of 0 stays 0. Descriptions start blank until you edit them.
 
-### Start when I sign in
+If the app closes because of an unhandled error, the full exception is appended to `%LOCALAPPDATA%\CamOnKeyLight\logs\crash.log`. The app still closes after that line is written.
+
+### This PC
+
+**Start when I sign in** and **Appearance** are on the main window, in the **This PC** card. A new install leaves sign-in startup off and uses Dark.
 
 The tick box follows the current user's Startup apps list (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). The app runs after you sign in. It does not run before Windows login, and it does not need administrator approval. The command is stored in quotes under the name `CamOnKeyLight`. An older `AutoKeyLight` or `MyApp` entry that pointed at this app is moved to that name and updated to the copy you are running, so a previous folder is not launched after you move or install the app. If sign-in startup was off, it stays off.
 
@@ -176,7 +196,7 @@ The tick box follows the current user's Startup apps list (`HKCU\Software\Micros
 
 This version checks only stable releases of [Techboy/CamOnKeyLight](https://github.com/Techboy/CamOnKeyLight/releases) and downloads `CamOnKeyLight-win-x64.zip`. Pre-releases and drafts are ignored. It does not update from the upstream [astutejoe/AutoKeyLight](https://github.com/astutejoe/AutoKeyLight) project, and it does not send a token or other credential.
 
-**Install updates automatically** is ticked by default. Untick it to stop background checks and unattended installs. While it is ticked, the first check runs shortly after startup, then about every six hours. **Check for updates** still works with the tick box clear, and **Install update** appears only after a package has been downloaded and checked.
+Those controls are on the main window, in the **Updates** card, next to **Shortcuts**. **Install updates automatically** is ticked by default. Untick it to stop background checks and unattended installs. While it is ticked, the first check runs shortly after startup, then about every six hours. **Check for updates** still works with the tick box clear, and **Install update** stays disabled until a package has been downloaded and checked.
 
 An update waits while the webcam is on. Automatic install also waits until the camera has been off for 15 seconds. If GitHub cannot be reached, the app keeps the version you already have and says so.
 
