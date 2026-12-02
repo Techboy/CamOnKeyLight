@@ -423,6 +423,12 @@ namespace CamOnKeyLight
                     {
                     }
                 }
+
+                session.SetTheme(ThemePreference.Light);
+                UpdateLayout();
+                WindowCapture.Save(this, System.IO.Path.Combine(directory, "camonkeylight-main-window-light.png"));
+                session.SetTheme(ThemePreference.Dark);
+                UpdateLayout();
                 (AppUserSettings settings, IReadOnlyList<string> groups, IReadOnlyList<string> observed, RelayCredentials credentials) = session.OptionsDraft();
                 SettingsWindow settingsWindow = new SettingsWindow(settings, groups, observed, credentials)
                 {
