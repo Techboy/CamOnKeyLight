@@ -63,23 +63,40 @@ namespace CamOnKeyLight.UiTests
                 about.Click += (_, _) => clicked.Add("_About Cam On Key Light");
                 menu.Items.Add(about);
 
-                var button = new Button { Content = "Help", ContextMenu = menu };
+                var button = new Button
+                {
+                    Content = "Help",
+                    ContextMenu = menu,
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Top,
+                    Margin = new Thickness(24, 16, 0, 0)
+                };
                 var window = new Window
                 {
-                    Width = 420,
-                    Height = 280,
+                    Width = 640,
+                    Height = 420,
                     Content = button,
                     WindowStartupLocation = WindowStartupLocation.Manual,
-                    Left = 40,
-                    Top = 40
+                    Left = 220,
+                    Top = 160
                 };
                 window.Show();
-                menu.IsOpen = true;
+                window.UpdateLayout();
+                Assert.True(button.ActualWidth > 2 && button.ActualHeight > 2);
+                MenuPlacement.Open(button);
                 var frame = new DispatcherFrame();
                 Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
                 Dispatcher.PushFrame(frame);
 
                 Assert.True(menu.IsOpen);
+                // PointToScreen is device pixels on the virtual screen. Comparing the
+                // two results stays valid when DPI is not 96 and when this monitor's
+                // origin is negative (a screen to the left of the primary).
+                Point anchor = button.PointToScreen(new Point(0, button.ActualHeight));
+                Point menuAt = menu.PointToScreen(new Point(0, 0));
+                const double slack = 6;
+                Assert.InRange(menuAt.X, anchor.X - slack, anchor.X + slack);
+                Assert.InRange(menuAt.Y, anchor.Y - slack, anchor.Y + slack);
                 Assert.Equal(6, menu.Items.OfType<MenuItem>().Count());
                 Separator separator = Assert.Single(menu.Items.OfType<Separator>());
                 Assert.True(separator.Style == null || separator.Style.TargetType == typeof(Separator));

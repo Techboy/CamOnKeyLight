@@ -3,7 +3,6 @@ using System.IO;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -233,19 +232,13 @@ namespace CamOnKeyLight
 
         private void Help_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is not Button button || button.ContextMenu == null)
+            if (sender is not Button button)
                 return;
 
             e.Handled = true;
-            ContextMenu menu = button.ContextMenu;
-            menu.Placement = PlacementMode.Bottom;
-            // The button already owns this menu, so it is the placement target.
-            // Assigning PlacementTarget on an owned menu throws and closes the app.
-            Dispatcher.BeginInvoke(new Action(() =>
-            {
-                if (!menu.IsOpen)
-                    menu.IsOpen = true;
-            }));
+            // Open after this click returns. The mouse-up that raised Click would
+            // otherwise dismiss a menu opened during the click.
+            Dispatcher.BeginInvoke(new Action(() => MenuPlacement.Open(button)));
         }
 
         private void Documentation_Click(object sender, RoutedEventArgs e) => ProjectLinks.Open(ProjectLinks.Documentation);
@@ -274,8 +267,7 @@ namespace CamOnKeyLight
             menu.Items.Add(edit);
             menu.Items.Add(remove);
             button.ContextMenu = menu;
-            menu.Placement = PlacementMode.Bottom;
-            Dispatcher.BeginInvoke(new Action(() => menu.IsOpen = true));
+            Dispatcher.BeginInvoke(new Action(() => MenuPlacement.Open(button)));
             e.Handled = true;
         }
 
@@ -401,11 +393,10 @@ namespace CamOnKeyLight
             if (HelpButton.ContextMenu == null)
                 return;
 
-            HelpButton.ContextMenu.Placement = PlacementMode.Bottom;
-            HelpButton.ContextMenu.IsOpen = true;
-            Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+            MenuPlacement.Open(HelpButton);
+            Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
             HelpButton.ContextMenu.UpdateLayout();
-            WindowCapture.SaveVisual(HelpButton.ContextMenu, System.IO.Path.Combine(directory, "camonkeylight-help-menu.png"));
+            WindowCapture.SaveAnchored(this, HelpButton.ContextMenu, System.IO.Path.Combine(directory, "camonkeylight-help-menu.png"));
             HelpButton.ContextMenu.IsOpen = false;
         }
 
