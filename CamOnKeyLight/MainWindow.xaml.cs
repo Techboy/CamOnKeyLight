@@ -20,6 +20,11 @@ namespace CamOnKeyLight
         private bool applying;
         private bool allowExit;
         private EffectiveTheme? appliedTheme;
+        private bool applyingHeightFit;
+        private bool userAdjustedHeight;
+        private bool heightFitReady;
+        private double fittedHeight;
+        private const double DesignMinHeight = 560;
 
         public MainWindow(string[]? args = null)
         {
@@ -42,6 +47,11 @@ namespace CamOnKeyLight
             tray.ShortcutsRequested += ShowShortcuts;
             tray.FindRequested += () => FindLights(fromTray: true);
             tray.GroupCommandRequested += (addresses, body) => session.SendGroup(addresses, body);
+            Loaded += (_, _) =>
+            {
+                if (!userAdjustedHeight)
+                    FitWindowHeight();
+            };
         }
 
         public bool StartHidden => session.StartHidden;
@@ -54,6 +64,21 @@ namespace CamOnKeyLight
             ShowInTaskbar = !session.StartHidden;
             if (session.ScreenshotDirectory != null)
                 Dispatcher.BeginInvoke(CaptureScreenshots, DispatcherPriority.ApplicationIdle);
+
+            // Size after the dashboard has been filled in, and before the first
+            // Show, so CenterScreen uses the fitted height. There is no saved
+            // window geometry to restore.
+            heightFitReady = true;
+            FitWindowHeight();
+        }
+
+        protected override void OnContentRendered(EventArgs e)
+        {
+            base.OnContentRendered(e);
+            if (!userAdjustedHeight)
+                FitWindowHeight();
+            else
+                WindowHeightFit.KeepOnWorkArea(this);
         }
 
         protected override void OnClosing(CancelEventArgs e)
@@ -359,10 +384,42 @@ namespace CamOnKeyLight
         private void ShowMain()
         {
             ShowInTaskbar = true;
-            Show();
             if (WindowState == WindowState.Minimized)
                 WindowState = WindowState.Normal;
+            if (!userAdjustedHeight)
+                FitWindowHeight();
+            else
+                WindowHeightFit.KeepOnWorkArea(this);
+            Show();
             Activate();
+        }
+
+        private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (!heightFitReady || applyingHeightFit || !IsVisible || !e.HeightChanged)
+                return;
+
+            if (Math.Abs(Height - fittedHeight) > 1)
+                userAdjustedHeight = true;
+        }
+
+        private void FitWindowHeight()
+        {
+            if (WindowState != WindowState.Normal)
+                return;
+
+            applyingHeightFit = true;
+            try
+            {
+                MinHeight = DesignMinHeight;
+                WindowHeightFit.Apply(this, HeaderBar, DashboardBody);
+                fittedHeight = Height;
+                UpdateLayout();
+            }
+            finally
+            {
+                applyingHeightFit = false;
+            }
         }
 
         private void RequestExit()
