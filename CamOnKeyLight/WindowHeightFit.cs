@@ -75,17 +75,19 @@ namespace CamOnKeyLight
 
         private static void EnsureLaidOut(Window window)
         {
-            if (window.IsVisible)
+            if (window.IsVisible || window.Content is not FrameworkElement content)
                 return;
 
             double width = window.ActualWidth > 1 ? window.ActualWidth : window.Width;
             if (double.IsNaN(width) || width <= 1)
                 width = window.MinWidth > 0 ? window.MinWidth : 780;
 
-            window.Measure(new Size(width, double.PositiveInfinity));
-            double height = window.DesiredSize.Height > 1 ? window.DesiredSize.Height : Math.Max(window.Height, window.MinHeight);
-            window.Arrange(new Rect(0, 0, width, height));
-            window.UpdateLayout();
+            // Window.Measure cannot take an infinite height. WPF FailFast's in
+            // GetWindowMinMax. Measure the content, which can take that constraint.
+            content.Measure(new Size(width, double.PositiveInfinity));
+            double height = content.DesiredSize.Height > 1 ? content.DesiredSize.Height : Math.Max(window.MinHeight, 1);
+            content.Arrange(new Rect(0, 0, width, height));
+            content.UpdateLayout();
         }
 
         private static double DesiredWindowHeight(Window window, FrameworkElement header, FrameworkElement body, Size chrome)

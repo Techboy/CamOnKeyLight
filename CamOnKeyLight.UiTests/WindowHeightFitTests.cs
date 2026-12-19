@@ -7,8 +7,24 @@ using Xunit;
 
 namespace CamOnKeyLight.UiTests
 {
+    [Collection("Wpf")]
     public class WindowHeightFitTests
     {
+        [Fact]
+        public void HiddenWindowCanBeSizedBeforeItIsShown()
+        {
+            RunOnSta(() =>
+            {
+                Window window = CreateWindow(contentHeight: 420);
+                Rect work = new Rect(0, 0, 1200, 1000);
+                WindowHeightFit.Apply(window, Header(window), Body(window), work);
+
+                Assert.True(window.Height >= 420, "Fitted height was " + window.Height);
+                Assert.True(window.Height <= work.Height, "Fitted height exceeded the work area: " + window.Height);
+                window.Close();
+            });
+        }
+
         [Fact]
         public void WindowGrowsToShowContentWhenTheWorkAreaIsTallEnough()
         {
@@ -100,13 +116,26 @@ namespace CamOnKeyLight.UiTests
             Exception? failure = null;
             var thread = new Thread(() =>
             {
+                Application? app = Application.Current;
+                bool created = false;
                 try
                 {
+                    if (app == null)
+                    {
+                        app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                        created = true;
+                    }
+
                     action();
                 }
                 catch (Exception ex)
                 {
                     failure = ex;
+                }
+                finally
+                {
+                    if (created)
+                        app?.Shutdown();
                 }
             });
             thread.SetApartmentState(ApartmentState.STA);

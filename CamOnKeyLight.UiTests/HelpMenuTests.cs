@@ -7,6 +7,7 @@ using Xunit;
 
 namespace CamOnKeyLight.UiTests
 {
+    [Collection("Wpf")]
     public class HelpMenuTests
     {
         [Fact]
