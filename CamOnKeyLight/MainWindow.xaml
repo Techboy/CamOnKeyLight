@@ -5,6 +5,7 @@
         Title="Cam On Key Light"
         Width="780" Height="860" MinWidth="680" MinHeight="560"
         WindowStartupLocation="CenterScreen"
+        SizeChanged="Window_SizeChanged"
         Background="{DynamicResource WindowBackgroundBrush}"
         Foreground="{DynamicResource TextBrush}"
         Icon="pack://application:,,,/Resources/Icon.ico">
@@ -36,7 +37,7 @@
     </Style>
   </Window.Resources>
   <DockPanel>
-    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+    <Border x:Name="HeaderBar" DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
       <DockPanel Height="44">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button Content="Settings" Click="Settings_Click" Margin="0,0,4,0" AutomationProperties.Name="Settings"/>
@@ -61,7 +62,7 @@
       </DockPanel>
     </Border>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource WindowBackgroundBrush}">
-      <StackPanel Margin="22">
+      <StackPanel x:Name="DashboardBody" Margin="22">
         <Border CornerRadius="16" Padding="22,20" Margin="0,0,0,16" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Background="{DynamicResource CardBrush}">
           <StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
