@@ -116,26 +116,13 @@ namespace CamOnKeyLight.UiTests
             Exception? failure = null;
             var thread = new Thread(() =>
             {
-                Application? app = Application.Current;
-                bool created = false;
                 try
                 {
-                    if (app == null)
-                    {
-                        app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-                        created = true;
-                    }
-
                     action();
                 }
                 catch (Exception ex)
                 {
                     failure = ex;
-                }
-                finally
-                {
-                    if (created)
-                        app?.Shutdown();
                 }
             });
             thread.SetApartmentState(ApartmentState.STA);
